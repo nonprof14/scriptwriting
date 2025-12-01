@@ -45,14 +45,34 @@ python3 --version
 
 ## ☐ Step 4: Install Packages
 
-Copy and paste this command:
+### Mac Users (Important!)
+
+If you get an "externally-managed-environment" error, use a virtual environment:
+
+```bash
+# Create virtual environment (one time only)
+python3 -m venv venv
+
+# Activate it (you'll see "(venv)" appear)
+source venv/bin/activate
+
+# Install packages
+pip install -r requirements.txt
+```
+
+**From now on, always activate the venv first:**
+```bash
+source venv/bin/activate
+```
+
+### Windows/Linux:
 
 **Windows:**
 ```bash
 pip install -r requirements.txt
 ```
 
-**Mac/Linux:**
+**Linux:**
 ```bash
 pip3 install -r requirements.txt
 ```
@@ -68,7 +88,12 @@ Wait for "Successfully installed..." ✅
 python scraper.py --max-pages 10
 ```
 
-**Mac/Linux:**
+**Mac (with virtual environment active):**
+```bash
+python scraper.py --max-pages 10
+```
+
+**Linux:**
 ```bash
 python3 scraper.py --max-pages 10
 ```
@@ -79,12 +104,12 @@ python3 scraper.py --max-pages 10
 
 ## ☐ Step 6: Check the Results
 
-**Windows:**
+**Windows & Mac (with venv):**
 ```bash
 python verify_data.py
 ```
 
-**Mac/Linux:**
+**Linux:**
 ```bash
 python3 verify_data.py
 ```
@@ -97,12 +122,12 @@ You should see statistics about the scraped data!
 
 When you're ready for the full 2000 pages (~30-60 minutes):
 
-**Windows:**
+**Windows & Mac (with venv):**
 ```bash
 python scraper.py
 ```
 
-**Mac/Linux:**
+**Linux:**
 ```bash
 python3 scraper.py
 ```
@@ -113,9 +138,11 @@ python3 scraper.py
 
 ## 🆘 Having Issues?
 
+- **"externally-managed-environment" (Mac)** → Use virtual environment (see Step 4 Mac section)
 - **"python not found"** → Try `py` instead of `python` on Windows
 - **"No module named X"** → Run the install command again (Step 4)
 - **Scraper seems stuck** → It's normal! It waits 1.5 seconds between pages
+- **Forgot to activate venv (Mac)** → Run `source venv/bin/activate` first
 - **Other problems** → See `INSTALLATION_GUIDE.md` for detailed troubleshooting
 
 ---
